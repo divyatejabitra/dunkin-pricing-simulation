@@ -184,15 +184,22 @@ pres.addSection({ title: "Findings" });
       catGridLine: { style: "none" }, valGridLine: { style: "none" },
       barGapWidthPct: 35,
     });
+    return seg;
   }
 
-  segPanel(0.6, 5.85, "hot_coffee", "Hot Coffee", [THEME.colors.accent1, THEME.colors.dk2]);
-  segPanel(6.85, 5.85, "iced_latte", "Iced Latte", [THEME.colors.accent3, THEME.colors.dk2]);
+  const coffeeSeg = segPanel(0.6, 5.85, "hot_coffee", "Hot Coffee", [THEME.colors.accent1, THEME.colors.dk2]);
+  const latteSeg = segPanel(6.85, 5.85, "iced_latte", "Iced Latte", [THEME.colors.accent3, THEME.colors.dk2]);
 
-  slide.addText(
-    "Dining-plan holders show higher purchase probability than non-holders at every price, for both products — they aren't price-shy. (Class year shows a similar-looking gap in the raw averages, but the regression on the next findings slide shows that's a proxy for dining-plan status, not an independent effect — so we don't show it twice here.)",
-    { x: 0.6, y: 5.9, w: 12.1, h: 1.15, fontSize: 12, color: THEME.colors.dk2, fontFace: THEME.bodyFontFace, isTextBox: true, margin: 0, lineSpacingMultiple: 1.15 }
-  );
+  function gapAt(seg, i) { return Math.round((seg.Yes[i].mean_probability - seg.No[i].mean_probability) * 1000) / 10; }
+  const coffeeGapLow = gapAt(coffeeSeg, 0), coffeeGapHigh = gapAt(coffeeSeg, 2);
+  const latteGapLow = gapAt(latteSeg, 0), latteGapHigh = gapAt(latteSeg, 2);
+
+  const bullets = [
+    { text: "Dining-plan holders show higher purchase probability than non-holders at every price, for both products — they aren't price-shy.", options: { color: THEME.colors.dk2, breakLine: true, bullet: true } },
+    { text: `The gap is widest at the lowest price tested — ${Math.round(coffeeGapLow)} points for coffee, ${Math.round(latteGapLow)} points for latte — and narrows to ${Math.round(coffeeGapHigh)} and ${Math.round(latteGapHigh)} points by the highest price.`, options: { color: THEME.colors.dk2, breakLine: true, bullet: true } },
+    { text: "Class year shows a similar-looking gap in the raw averages, but the regression on the next findings slide shows that's a proxy for dining-plan status, not an independent effect — so we don't show it twice here.", options: { color: THEME.colors.dk2, bullet: true } },
+  ];
+  slide.addText(bullets, { x: 0.6, y: 5.55, w: 12.1, h: 1.55, fontSize: 12.5, isTextBox: true, margin: 0, paraSpaceAfter: 8, bullet: { indent: 18 }, lineSpacingMultiple: 1.1 });
 }
 
 // ---------- Slide 5: Revenue peaks ----------
