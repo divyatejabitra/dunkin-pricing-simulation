@@ -198,7 +198,18 @@ pres.addSection({ title: "Findings" });
     { text: "This segment compares respondents with a University meal plan or Dining Dollars (\"Yes\") against those without (\"No\") — a standing question since the 9/24 competitive-landscape phase, where Starbucks, Peet's, and Connections Café were all confirmed to already accept Dining Dollars, making payment parity a real risk for a Dunkin' that doesn't integrate.", options: {} },
     { text: `At the lowest tested price, dining-plan holders show ${pct(cYes.mean_probability)} (coffee) / ${pct(lYes.mean_probability)} (latte) purchase probability vs. ${pct(cNo.mean_probability)} / ${pct(lNo.mean_probability)} for non-holders — a gap holding in the same direction at all three prices, both products. This matters for the price-discrimination recommendation later: the segment MORE willing to buy at every price is the one to charge more, not less.`, options: {} },
     { text: "An earlier cut also compared undergrad/grad students, since a similar gap shows up there. We don't chart it here: the regression on the next slide shows that gap is mostly undergrads being more likely to hold a dining plan, not an independent class-year effect — so showing it separately would overstate the evidence.", options: { bold: true, color: THEME.colors.dk1 } },
-  ], { x: 0.6, y: 4.5, w: 12.1, h: 2.6, fontSize: 10.5 });
+  ], { x: 0.6, y: 4.5, w: 12.1, h: 2.0, fontSize: 10.5 });
+
+  function gapAt(seg, i) { return Math.round((seg.Yes[i].mean_probability - seg.No[i].mean_probability) * 1000) / 10; }
+  const coffeeGapLow = Math.round(gapAt(coffeeSeg, 0)), coffeeGapHigh = Math.round(gapAt(coffeeSeg, 2));
+  const latteGapLow = Math.round(gapAt(latteSeg, 0)), latteGapHigh = Math.round(gapAt(latteSeg, 2));
+
+  slide.addShape("roundRect", { x: 0.6, y: 6.55, w: 12.1, h: 0.75, rectRadius: 0.06, fill: { color: "FFFFFF" }, line: { color: "E6D9C8", width: 1 } });
+  slide.addText("At a glance: ", { x: 0.85, y: 6.55, w: 1.5, h: 0.75, fontSize: 12, bold: true, color: THEME.colors.dk1, fontFace: THEME.headFontFace, isTextBox: true, margin: 0, valign: "middle" });
+  slide.addText(
+    `the gap narrows as price rises — coffee from ${coffeeGapLow} to ${coffeeGapHigh} points, latte from ${latteGapLow} to ${latteGapHigh} points — meaning dining-plan status matters most for winning the sale at the entry price point, less so at the top of the tested range.`,
+    { x: 2.3, y: 6.55, w: 10.2, h: 0.75, fontSize: 12, color: THEME.colors.dk2, fontFace: THEME.bodyFontFace, isTextBox: true, margin: 0, valign: "middle", lineSpacingMultiple: 1.1 }
+  );
 }
 
 // ---------- Slide 5: revenue-maximizing (detailed) ----------
